@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mindfulness & Wellness App UI Kit – Athena Board Prefab Library</title>
+
+  <!-- Favicon (logo Athena) -->
+  <link rel="icon" type="image/png"
+        href="https://devfortress.com/wp-content/uploads/2025/10/Logo-square-1000px-transparent-background.png" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Calm Forest palette */
+      --deep-forest:#18312F;
+      --pine-mist:#355F57;
+      --sage-gray:#8AA39A;
+      --soft-sage:#C9D4CC;
+      --parchment:#F9F7F2;
+      --euca:#77A690;
+      --ink:#0E1413;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+
+    body{
+      font-family:'Rubik','Karla',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:radial-gradient(circle at top,var(--pine-mist),var(--deep-forest));
+      color:var(--parchment);
+    }
+
+    .container{
+      max-width:1120px;
+      margin:0 auto;
+      padding:0 20px 40px;
+    }
+
+    /* ===== Header ===== */
+    header{
+      padding:28px 0 10px;
+    }
+    .brand-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+    .athena-logo{
+      width:70px;
+      height:70px;
+      border-radius:20px;
+      object-fit:cover;
+      box-shadow:0 10px 26px rgba(0,0,0,.35);
+      background:#000;
+    }
+    .brand-title h1{
+      margin:0;
+      font-size:2.1rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:var(--parchment);
+    }
+    .brand-title p{
+      margin-top:4px;
+      font-size:1rem;
+      font-weight:400;
+      color:rgba(249,247,242,.9);
+    }
+
+    .cta-buttons{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:11px 24px;
+      font-size:.96rem;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:var(--euca);
+      color:var(--deep-forest);
+      box-shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+    .btn-primary:hover{
+      transform:translateY(-1px);
+      box-shadow:0 14px 30px rgba(0,0,0,.45);
+    }
+    .btn-secondary{
+      background:rgba(24,49,47,.2);
+      color:var(--parchment);
+      border:1px solid rgba(201,212,204,.35);
+    }
+    .btn-secondary:hover{
+      background:rgba(24,49,47,.35);
+    }
+
+    /* ===== Gallery ===== */
+    .gallery-section{
+      margin:28px auto 30px;
+      padding:26px 18px 32px;
+      background:rgba(24,49,47,.92);
+      border-radius:30px;
+      box-shadow:0 20px 46px rgba(0,0,0,.5);
+    }
+    .gallery-title{
+      text-align:center;
+      font-size:1.9rem;
+      font-weight:800;
+      color:var(--parchment);
+      margin-bottom:18px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+    }
+    .card{
+      background:var(--parchment);
+      border-radius:22px;
+      border:1px solid rgba(10,25,23,.16);
+      box-shadow:0 10px 22px rgba(0,0,0,.35);
+      padding:14px 14px 18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 32px rgba(0,0,0,.55);
+    }
+    .thumb{
+      width:100%;
+      aspect-ratio:4/3;
+      border-radius:16px;
+      background:linear-gradient(145deg,var(--soft-sage),var(--pine-mist));
+      overflow:hidden;
+      display:block;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .caption{
+      margin-top:10px;
+      text-align:center;
+      font-size:1.02rem;
+      font-weight:700;
+      color:var(--deep-forest);
+    }
+
+    /* Info section */
+    .info-section{
+      margin:26px auto 10px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+    }
+    .info-card{
+      background:rgba(10,25,23,.75);
+      border-radius:20px;
+      padding:16px 16px 18px;
+      border:1px solid rgba(201,212,204,.25);
+      color:var(--parchment);
+      box-shadow:0 12px 26px rgba(0,0,0,.45);
+    }
+    .info-title{
+      font-weight:700;
+      margin-bottom:4px;
+      color:var(--soft-sage);
+    }
+    .info-text{
+      font-size:.95rem;
+      line-height:1.5;
+      color:rgba(249,247,242,.92);
+    }
+
+    footer{
+      padding:24px 0 10px;
+      text-align:center;
+      font-size:.9rem;
+      color:rgba(249,247,242,.8);
+    }
+    footer a{
+      color:var(--soft-sage);
+      text-decoration:none;
+    }
+    footer a:hover{
+      text-decoration:underline;
+    }
+
+    @media (max-width:600px){
+      .brand-title h1{text-align:center;font-size:1.7rem;}
+      .brand-title p{text-align:center;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="brand-wrap">
+        <img
+          src="https://devfortress.com/wp-content/uploads/2025/10/Logo-square-1000px-transparent-background.png"
+          alt="Athena Board logo"
+          class="athena-logo"
+        />
+        <div class="brand-title">
+          <h1>Mindfulness &amp; Wellness App UI Kit</h1>
+          <p>Prefab library of <strong>15</strong> calm, forest-inspired screens for meditation, breathing, sleep and mood tracking — made for Athena Board.</p>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <!-- AJUSTE o link abaixo com o addLibrary da PR desta library -->
+        <a href="https://excalidraw.com/?addLibrary=https%3A%2F%2Fraw.githubusercontent.com%2Fexcalidraw%2Fexcalidraw-libraries%2Fjessenahat-mindfulness-wellness-forest-ui-prefabs-1763491546771%2Flibraries%2Fjessenahat%2Fmindfulness-wellness-forest-ui-prefabs.excalidrawlib%3Fraw%3Dtrue" class="btn btn-primary" target="_blank">
+          ➕ Add to Whiteboard
+        </a>
+        <!-- Ajuste o link do repo dessa library -->
+        <a href="https://github.com/DevFortress-Inc/excalidraw-libraries" class="btn btn-secondary" target="_blank">
+          View on GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== Gallery ===== -->
+    <section class="gallery-section">
+      <h2 class="gallery-title">Library Preview</h2>
+
+      <div class="grid">
+        <!-- 1 Sleep Analysis Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/SleepAnalysisPage.png" alt="Sleep analysis summary screen" loading="lazy">
+          </figure>
+          <div class="caption">Sleep Analysis Page</div>
+        </article>
+
+        <!-- 2 Breathe In Exercise -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/BreathInPage.png" alt="Breathing exercise screen" loading="lazy">
+          </figure>
+          <div class="caption">Breathe In Exercise</div>
+        </article>
+
+        <!-- 3 Meditation 101 Card -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/MeditationCard.png" alt="Meditation 101 info card" loading="lazy">
+          </figure>
+          <div class="caption">Meditation 101 Card</div>
+        </article>
+
+        <!-- 4 Stats Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/StatsPage.png" alt="Stats and progress overview" loading="lazy">
+          </figure>
+          <div class="caption">Stats Page</div>
+        </article>
+
+        <!-- 5 Meditation Player Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/MeditationPlayerPage.png" alt="Meditation player interface" loading="lazy">
+          </figure>
+          <div class="caption">Meditation Player Page</div>
+        </article>
+
+        <!-- 6 Welcome Screen -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/WelcomePage.png" alt="Welcome screen with forest background" loading="lazy">
+          </figure>
+          <div class="caption">Welcome Page</div>
+        </article>
+
+        <!-- 7 Mood Tracker -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/MoodTracker.png" alt="Mood tracker with emojis" loading="lazy">
+          </figure>
+          <div class="caption">Mood Tracker</div>
+        </article>
+
+        <!-- 8 Daily Reflection Journal Card -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DailyReflectionJournalCard.png" alt="Daily reflection journal layout" loading="lazy">
+          </figure>
+          <div class="caption">Daily Reflection Journal</div>
+        </article>
+
+        <!-- 9 Reminder Notification -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/ReminderNotification.png" alt="Soft reminder notification card" loading="lazy">
+          </figure>
+          <div class="caption">Reminder Notification</div>
+        </article>
+
+        <!-- 10 Progress Tracker -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/ProgressTracker.png" alt="Weekly progress tracker" loading="lazy">
+          </figure>
+          <div class="caption">Progress Tracker</div>
+        </article>
+
+        <!-- 11 Pledge Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/pledgepage.png" alt="Pledge and commitment screen" loading="lazy">
+          </figure>
+          <div class="caption">Pledge Page</div>
+        </article>
+
+        <!-- 12 Track Progress List -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/trackprogress.png" alt="Track progress checklist" loading="lazy">
+          </figure>
+          <div class="caption">Track Progress</div>
+        </article>
+
+        <!-- 13 Calendar Overview -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/CalendarOverview.png" alt="Mindfulness calendar overview" loading="lazy">
+          </figure>
+          <div class="caption">Calendar Overview</div>
+        </article>
+
+        <!-- 14 Sessions Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/sessionspage.png" alt="Sessions list page" loading="lazy">
+          </figure>
+          <div class="caption">Sessions Page</div>
+        </article>
+
+        <!-- 15 Login Page -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/LoginPage.png" alt="Sign in screen" loading="lazy">
+          </figure>
+          <div class="caption">Login Page</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Info / signature -->
+    <section class="info-section">
+      <div class="info-card">
+        <div class="info-title">Forest-Inspired UI</div>
+        <div class="info-text">
+          Screens designed around calm greens and soft shapes to support meditation, sleep, mood and journaling experiences.
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-title">Open Source Prefabs</div>
+        <div class="info-text">
+          This kit is free to use and remix. Drag the prefabs into your whiteboard sessions to prototype wellness apps in minutes.
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-title">How to Use</div>
+        <div class="info-text">
+          Click “Add to Excalidraw”, then open the Libraries panel. Look for <strong>Mindfulness &amp; Wellness App UI Kit</strong> and drop any screen into your canvas.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Mindfulness &amp; Wellness App UI Kit • Athena Board Prefab Library • © <span id="year"></span> Jessica Nahat •
+      <a href="mailto:jessicanahat@gmail.com">Contact</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
